@@ -1,0 +1,22 @@
+{
+    "run_id": "b687441e-07d7-473b-9b79-18da121183f3",
+    "dataset": "yellow",
+    "source_period": "2025-01",
+    "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet",
+    "filename": "yellow_tripdata_2025-01.parquet",
+    "s3_bucket": "nyc-tlc-data-dev-4827",
+    "s3_object_key": null,
+    "s3_uri": null,
+    "file_size_bytes": null,
+    "row_count": null,
+    "column_count": null,
+    "checksum_sha256": null,
+    "etag": null,
+    "version_id": null,
+    "started_at": "2026-12-08T08:58:25.053816+00:00",
+    "completed_at": "2026-12-08T08:58:25.053816+00:00",
+    "duration_seconds": 0.0,
+    "status": "FAILED",
+    "error_message": "Simulated network failure",
+    "run_type": "LOCAL_FALLBACK_TEST"
+}
