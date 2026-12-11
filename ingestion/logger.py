@@ -1,8 +1,10 @@
 # Import Python's built-in logging library.
-import logging
-
 # Used to convert log dictionaries into JSON strings.
 import json
+import logging
+
+# Stores execution context for the current ingestion run.
+from contextvars import ContextVar
 
 # Used to generate UTC timestamps.
 from datetime import datetime, timezone
@@ -11,18 +13,14 @@ from datetime import datetime, timezone
 # a configured size limit.
 from logging.handlers import RotatingFileHandler
 
-# Stores execution context for the current ingestion run.
-from contextvars import ContextVar
-
 # Import centralized logging configuration.
 from ingestion.config import (
+    LOG_BACKUP_COUNT,
     LOG_DIR,
-    LOG_LEVEL,
     LOG_FILENAME,
+    LOG_LEVEL,
     LOG_MAX_BYTES,
-    LOG_BACKUP_COUNT
 )
-
 
 # Create a context variable to store ingestion run details.
 # Initially, no run context is available.

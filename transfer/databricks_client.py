@@ -2,16 +2,15 @@
 import os
 from pathlib import Path, PurePosixPath
 
-from dotenv import load_dotenv
 from databricks.sdk import WorkspaceClient
 from databricks.sdk.errors import NotFound
+from dotenv import load_dotenv
 
 from transfer.config import (
     ENV_FILE,
-    VOLUME_BASE_PATH,
     OVERWRITE_EXISTING_FILES,
+    VOLUME_BASE_PATH,
 )
-
 
 # ----------------------------------------
 # 1. Establish Databricks connection

@@ -1,35 +1,25 @@
-import sys
 import json
 import logging
+import sys
 
-import requests
 import pandas as pd
+import requests
 
 from ingestion.config import (
-    TAXI_ZONE_URL,
-    DOWNLOAD_DIR,
-    S3_BUCKET,
-    REFERENCE_PREFIX,
-    MANIFEST_PREFIX,
     CONNECT_TIMEOUT,
-    READ_TIMEOUT
+    DOWNLOAD_DIR,
+    MANIFEST_PREFIX,
+    READ_TIMEOUT,
+    REFERENCE_PREFIX,
+    S3_BUCKET,
+    TAXI_ZONE_URL,
 )
-
-from ingestion.retry import execute_with_retry
-
-from ingestion.validator import calculate_checksum
-
-from ingestion.s3_client import create_s3_client
-
 from ingestion.idempotency import get_existing_object
-
-from ingestion.manifest import (
-    generate_run_id,
-    get_utc_timestamp
-)
-
 from ingestion.logger import configure_logging
-
+from ingestion.manifest import generate_run_id, get_utc_timestamp
+from ingestion.retry import execute_with_retry
+from ingestion.s3_client import create_s3_client
+from ingestion.validator import calculate_checksum
 
 logger = logging.getLogger("ingestion.reference")
 

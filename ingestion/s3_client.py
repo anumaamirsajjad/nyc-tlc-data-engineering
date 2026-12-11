@@ -1,29 +1,25 @@
-from pathlib import Path
-from ingestion.config import QUARANTINE_PREFIX
 import logging
-from ingestion.source import validate_parameters
+from pathlib import Path
 
 import boto3
-
-from botocore.config import Config
 from boto3.s3.transfer import TransferConfig
+from botocore.config import Config
 
 from ingestion.config import (
-    AWS_REGION,
     AWS_PROFILE,
-    S3_BUCKET,
-    RAW_PREFIX,
+    AWS_REGION,
     CONNECT_TIMEOUT,
-    READ_TIMEOUT,
+    MAX_CONCURRENCY,
     MAX_RETRIES,
-    MULTIPART_THRESHOLD,
     MULTIPART_CHUNK_SIZE,
-    MAX_CONCURRENCY
+    MULTIPART_THRESHOLD,
+    QUARANTINE_PREFIX,
+    RAW_PREFIX,
+    READ_TIMEOUT,
+    S3_BUCKET,
 )
-
-from ingestion.source import build_filename
+from ingestion.source import build_filename, validate_parameters
 from ingestion.validator import calculate_checksum
-
 
 # Create a child logger named ingestion.s3_client.
 logger = logging.getLogger(__name__)

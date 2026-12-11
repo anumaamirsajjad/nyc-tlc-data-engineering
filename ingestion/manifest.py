@@ -5,31 +5,28 @@
 # Converts Python dictionaries into JSON.
 import json
 
-# Generates unique execution identifiers.
-import uuid
-
 # Generates structured application logs.
 import logging
+
+# Generates unique execution identifiers.
+import uuid
 
 # Handles UTC timestamps and duration calculations.
 from datetime import datetime, timezone
 
 # Import centralized configuration variables.
 from ingestion.config import (
-    S3_BUCKET,
-    MANIFEST_PREFIX,
+    INGESTION_STATUSES,
     MANIFEST_FORMAT,
-    INGESTION_STATUSES
-)
-
-# Import source-related helper functions.
-from ingestion.source import (
-    build_filename,
-    build_source_url
+    MANIFEST_PREFIX,
+    S3_BUCKET,
 )
 
 # Import the authenticated S3 client.
 from ingestion.s3_client import create_s3_client
+
+# Import source-related helper functions.
+from ingestion.source import build_filename, build_source_url
 
 # Create a child logger named ingestion.manifest.
 logger = logging.getLogger(__name__)
@@ -39,6 +36,7 @@ import os
 
 # Import the local fallback directory.
 from ingestion.config import LOCAL_MANIFEST_DIR
+
 # ==========================================
 # 1. GENERATE A UNIQUE RUN ID
 # ==========================================

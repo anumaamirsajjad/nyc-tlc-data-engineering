@@ -3,20 +3,17 @@ from pathlib import Path, PurePosixPath
 
 # Reuse existing Phase 3 functionality
 from ingestion.s3_client import (
-    create_s3_client,
     build_s3_key,
+    create_s3_client,
     create_transfer_config,
 )
-
-from ingestion.validator import calculate_checksum
 from ingestion.source import validate_parameters
-
+from ingestion.validator import calculate_checksum
 from transfer.config import (
+    REFERENCE_PREFIX,
     S3_BUCKET,
     TRANSFER_DIR,
-    REFERENCE_PREFIX,
 )
-
 
 # ----------------------------------------
 # 1. Generate monthly source object key

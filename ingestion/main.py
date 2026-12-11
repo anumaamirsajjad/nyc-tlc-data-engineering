@@ -1,36 +1,20 @@
 import argparse
-import sys
 import logging
+import sys
 
 from ingestion.config import SUPPORTED_DATASETS
-
-from ingestion.source import (
-    validate_parameters,
-    download_file
-)
-
-from ingestion.validator import (
-    validate_file,
-    FileValidationError
-)
-
-from ingestion.logger import (
-    configure_logging,
-    set_run_context,
-    clear_run_context
-)
-
+from ingestion.idempotency import check_idempotency
+from ingestion.logger import clear_run_context, configure_logging, set_run_context
 from ingestion.manifest import (
+    create_manifest,
     generate_run_id,
     get_utc_timestamp,
-    create_manifest,
     save_manifest,
-    save_manifest_locally
+    save_manifest_locally,
 )
-
-from ingestion.idempotency import check_idempotency
 from ingestion.s3_client import upload_file
-
+from ingestion.source import download_file, validate_parameters
+from ingestion.validator import FileValidationError, validate_file
 
 logger = logging.getLogger("ingestion.main")
 

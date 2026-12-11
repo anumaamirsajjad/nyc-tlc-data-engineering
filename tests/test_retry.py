@@ -1,7 +1,7 @@
 import unittest
-import requests
-
 from unittest.mock import Mock, patch
+
+import requests
 
 from ingestion.retry import execute_with_retry
 

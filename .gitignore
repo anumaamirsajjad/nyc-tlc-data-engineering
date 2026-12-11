@@ -1,2 +1,23 @@
 # Temporary S3-to-Databricks transfer files
 data/transfer/
+
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Python virtual environment and cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded source data
+*.parquet
+*.part
+
+# Local Power BI report containing imported data
+*.pbix

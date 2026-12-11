@@ -1,8 +1,9 @@
-import requests
-from datetime import date
-from ingestion.retry import execute_with_retry
 import logging
+from datetime import date
 
+import requests
+
+from ingestion.retry import execute_with_retry
 
 # Create a child logger named ingestion.source.
 # It inherits the parent ingestion logger's configuration.
@@ -11,14 +12,13 @@ logger = logging.getLogger(__name__)
 
 from ingestion.config import (
     BASE_URL,
-    SUPPORTED_DATASETS,
-    FILE_FORMAT,
-    DOWNLOAD_DIR,
+    CHUNK_SIZE,
     CONNECT_TIMEOUT,
+    DOWNLOAD_DIR,
+    FILE_FORMAT,
     READ_TIMEOUT,
-    CHUNK_SIZE
+    SUPPORTED_DATASETS,
 )
-
 
 
 def validate_parameters(dataset, year, month):

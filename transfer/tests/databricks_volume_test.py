@@ -2,8 +2,8 @@ import os
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
 from databricks.sdk import WorkspaceClient
+from dotenv import load_dotenv
 
 # 1. Load Databricks credentials
 env_path = Path(__file__).resolve().parent / ".env"

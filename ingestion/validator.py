@@ -6,10 +6,10 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from ingestion.config import (
-    REQUIRED_COLUMNS,
+    CHUNK_SIZE,
     EXPECTED_COLUMN_TYPES,
+    REQUIRED_COLUMNS,
     SUPPORTED_DATASETS,
-    CHUNK_SIZE
 )
 
 # Create a child logger named ingestion.validator.

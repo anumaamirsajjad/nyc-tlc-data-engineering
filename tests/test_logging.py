@@ -88,50 +88,28 @@
 
 import json
 import logging
-import requests
-
 from io import BytesIO
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 # Used to simulate external dependencies.
 from unittest.mock import MagicMock, patch
 
-from ingestion.config import (
-    DOWNLOAD_DIR,
-    LOG_DIR,
-    LOG_FILENAME
-)
+import requests
 
-from ingestion.logger import (
-    configure_logging,
-    set_run_context,
-    clear_run_context
-)
-
-from ingestion.source import (
-    build_filename,
-    download_file
-)
-
-from ingestion.retry import execute_with_retry
-
-from ingestion.validator import validate_file
-
-from ingestion.s3_client import (
-    upload_file,
-    build_s3_key
-)
-
+from ingestion.config import DOWNLOAD_DIR, LOG_DIR, LOG_FILENAME
+from ingestion.idempotency import check_idempotency
+from ingestion.logger import clear_run_context, configure_logging, set_run_context
 from ingestion.manifest import (
+    create_manifest,
     generate_run_id,
     get_utc_timestamp,
-    create_manifest,
-    save_manifest
+    save_manifest,
 )
-
-from ingestion.idempotency import check_idempotency
-
+from ingestion.retry import execute_with_retry
+from ingestion.s3_client import build_s3_key, upload_file
+from ingestion.source import build_filename, download_file
+from ingestion.validator import validate_file
 
 # ==========================================
 # INITIALIZE LOGGING AND EXECUTION CONTEXT

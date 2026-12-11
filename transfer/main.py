@@ -5,23 +5,20 @@ import sys
 from pathlib import Path
 
 from transfer.config import (
-    SUPPORTED_DATASETS,
     CHUNK_SIZE,
+    SUPPORTED_DATASETS,
 )
-
-from transfer.s3_reader import (
-    build_source_key,
-    build_reference_key,
-    download_source_file,
-)
-
 from transfer.databricks_client import (
-    create_databricks_client,
     build_volume_path,
+    create_databricks_client,
     get_file_metadata,
     upload_file,
 )
-
+from transfer.s3_reader import (
+    build_reference_key,
+    build_source_key,
+    download_source_file,
+)
 
 # ----------------------------------------
 # 1. Accept command-line parameters

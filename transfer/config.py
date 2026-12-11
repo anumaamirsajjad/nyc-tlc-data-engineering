@@ -3,16 +3,25 @@ from pathlib import Path
 
 # Reuse existing AWS configuration from Phase 3.
 # This avoids maintaining duplicate AWS settings.
-
+# Reuse shared configuration from the ingestion application.
 from ingestion.config import (
-    AWS_REGION,
     AWS_PROFILE,
-    S3_BUCKET,
+    AWS_REGION,
     RAW_PREFIX,
     REFERENCE_PREFIX,
+    S3_BUCKET,
     SUPPORTED_DATASETS,
 )
 
+# Explicitly declare the shared configuration exports.
+__all__ = [
+    "AWS_PROFILE",
+    "AWS_REGION",
+    "RAW_PREFIX",
+    "REFERENCE_PREFIX",
+    "S3_BUCKET",
+    "SUPPORTED_DATASETS",
+]
 
 # ----------------------------------------
 # 1. Project paths

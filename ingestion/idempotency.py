@@ -14,16 +14,10 @@ import logging
 from botocore.exceptions import ClientError
 
 # Import centralized configuration variables.
-from ingestion.config import (
-    S3_BUCKET,
-    MANIFEST_PREFIX
-)
+from ingestion.config import MANIFEST_PREFIX, S3_BUCKET
 
 # Import reusable S3 client and object key functions.
-from ingestion.s3_client import (
-    create_s3_client,
-    build_s3_key
-)
+from ingestion.s3_client import build_s3_key, create_s3_client
 
 # Create a child logger named ingestion.idempotency.
 # It inherits the centralized logging configuration

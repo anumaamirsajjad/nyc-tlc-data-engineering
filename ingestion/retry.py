@@ -1,15 +1,11 @@
-import time
-import requests
 import logging
-
+import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-from ingestion.config import (
-    MAX_RETRIES,
-    BACKOFF_FACTOR
-)
+import requests
 
+from ingestion.config import BACKOFF_FACTOR, MAX_RETRIES
 
 # Initialize module-level logger.
 logger = logging.getLogger(__name__)

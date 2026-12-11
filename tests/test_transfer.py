@@ -1,13 +1,13 @@
 import hashlib
 import io
 import unittest
-
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from transfer.main import main
+
 
 # Transfer orchestration: Proves the transfer runs in the correct order (download, verify, upload).
 # Idempotency: Proves identical files are not uploaded again.

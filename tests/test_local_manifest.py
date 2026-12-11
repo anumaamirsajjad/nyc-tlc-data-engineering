@@ -1,18 +1,12 @@
 import json
 
-from ingestion.logger import (
-    configure_logging,
-    set_run_context,
-    clear_run_context
-)
-
+from ingestion.logger import clear_run_context, configure_logging, set_run_context
 from ingestion.manifest import (
+    create_manifest,
     generate_run_id,
     get_utc_timestamp,
-    create_manifest,
-    save_manifest_locally
+    save_manifest_locally,
 )
-
 
 # Configure structured logging.
 configure_logging()

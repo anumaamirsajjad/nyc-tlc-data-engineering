@@ -1,8 +1,8 @@
-import unittest
-import json
 import io
-
+import json
+import unittest
 from unittest.mock import Mock, patch
+
 from botocore.exceptions import ClientError
 
 from ingestion.idempotency import check_idempotency

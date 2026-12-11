@@ -1,16 +1,12 @@
-import unittest
-import tempfile
 import hashlib
-
+import tempfile
+import unittest
 from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from ingestion.validator import (
-    validate_file,
-    FileValidationError
-)
+from ingestion.validator import FileValidationError, validate_file
 
 
 class TestValidator(unittest.TestCase):

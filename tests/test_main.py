@@ -1,10 +1,8 @@
 import unittest
-
 from pathlib import Path
 from unittest.mock import patch
 
 import requests
-
 from botocore.exceptions import ClientError
 
 from ingestion.main import main
