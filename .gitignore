@@ -21,3 +21,8 @@ __pycache__/
 
 # Local Power BI report containing imported data
 *.pbix
+
+
+
+# Local IAM testing output
+iam_test.txt
