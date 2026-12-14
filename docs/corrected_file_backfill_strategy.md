@@ -1,53 +1,152 @@
-# Corrected Source File and Historical Backfill Strategy
+# NYC TLC — Corrected Source File Reprocessing Strategy
 
-## Objective
+## 1. Objective
 
-Handle historical backfills and corrected NYC TLC source files without introducing duplicate records, losing historical data or disrupting the existing Auto Loader pipeline.
+Safely reprocess corrected monthly source files while preserving historical versions, preventing duplicate records and protecting unaffected source periods.
 
-## Normal Incremental Ingestion
+## 2. Correction Detection
 
-New monthly files are validated by the Python ingestion application, uploaded to Amazon S3, transferred to the Unity Catalog managed volume and processed by Auto Loader using persistent checkpoints.
+The Python ingestion application calculates a SHA-256 checksum for each downloaded source file.
 
-## Historical Backfill
+The checksum is compared against the existing S3 object metadata.
 
-Previously unavailable historical files are ingested using their original source year and month. Files with new source paths can be discovered by the existing Auto Loader pipeline.
+| Condition | Action |
+|---|---|
+| Source file does not exist in S3 | UPLOAD |
+| Existing checksum matches | SKIP |
+| Existing checksum differs | CORRECTION_REQUIRED |
+| Object and manifest metadata are inconsistent | REVIEW_REQUIRED |
 
-## Correction Detection
+A corrected source file must not automatically overwrite previously accepted data.
 
-The Python ingestion application calculates the SHA-256 checksum of each downloaded file and compares it against the existing S3 object metadata.
+## 3. Correction Approval
 
-A checksum mismatch for an existing source period results in a CORRECTION_REQUIRED status. Normal ingestion stops until the correction is reviewed.
+Before reprocessing:
 
-## Controlled Correction Procedure
+- Verify that the corrected file originates from the official NYC TLC source.
+- Validate its schema, checksum and record count.
+- Identify the affected source period.
+- Record the previous and corrected file versions.
+- Obtain approval for replacement.
 
-1. Confirm that the source provider has published a legitimate correction.
-2. Approve the correction and suspend conflicting pipeline executions.
-3. Preserve the original S3 object version and ingestion manifest.
-4. Upload the corrected source through an authorized correction process.
-5. Record the new checksum, object version, source period and correction reason.
-6. Transfer the corrected file to an isolated Unity Catalog staging path outside the normal Auto Loader source directory.
-7. Validate the corrected dataset's schema, metadata, record count and source period.
-8. Atomically replace the affected Bronze source-period records using Delta Lake replaceWhere.
-9. Reprocess affected Silver records and quarantine results.
-10. Recalculate affected Gold metrics.
-11. Reconcile record counts and business metrics before refreshing Power BI.
+## 4. Preserve Previous Data
 
-## Checkpoint Management
+Amazon S3 object versioning preserves previous source object versions.
 
-The existing Auto Loader checkpoint must not be deleted or reset during a normal source correction.
+Record the following information:
 
-Corrected files must not be appended to the normal Bronze pipeline without a corresponding replacement strategy.
+- Previous S3 version ID.
+- Previous SHA-256 checksum.
+- Corrected SHA-256 checksum.
+- Corrected S3 version ID.
+- Affected dataset, year and month.
+- Correction reason and approval details.
 
-## Recovery and Audit
+Record the current Delta table versions before modifying Bronze, Silver or Gold data.
 
-S3 versioning preserves historical source versions. Delta transaction history supports auditing and recovery subject to configured retention policies.
+## 5. Controlled Reprocessing Procedure
 
-Correction operations must record the source period, original and replacement checksums, object versions, record counts, execution timestamp and final status.
+### Step 1: Pause Pipeline Execution
 
-## Implementation Status
+Pause scheduled workflows and ensure no active processing runs are modifying the affected tables.
 
-Correction detection is implemented in the Python ingestion application. S3 versioning is enabled, and Bronze records contain source file paths and ingestion timestamps.
+### Step 2: Upload the Approved Corrected File
 
-The controlled correction execution process is a documented design and has not yet been implemented or tested against an actual corrected TLC file.
+Upload the approved corrected file to the corresponding S3 source key through a controlled replacement operation.
 
-Direct S3 external-location connectivity remains blocked. The current implementation uses a local Python transfer application and a Unity Catalog managed volume as an alternative landing mechanism.
+Preserve the previous S3 object version and create an updated ingestion manifest.
+
+### Step 3: Stage the Corrected File
+
+Transfer the approved S3 object version into an isolated Databricks staging location.
+
+Do not overwrite the existing Auto Loader source file through the normal transfer application.
+
+### Step 4: Replace the Affected Bronze Source Period
+
+Read the corrected file into a DataFrame.
+
+Apply the required Bronze metadata and schema.
+
+Validate the complete corrected monthly dataset before writing.
+
+Use a controlled Delta replacement operation with a source-period predicate to replace only the affected month.
+
+Preserve the existing Auto Loader checkpoint.
+
+Do not introduce the isolated correction file into the normal Auto Loader source directory, as this may cause duplicate ingestion.
+
+### Step 5: Reprocess Silver
+
+Execute the Silver transformation notebook using the affected source year and month.
+
+The transformation performs:
+
+- Data type standardization.
+- Fingerprint generation.
+- Duplicate detection.
+- Business rule validation.
+- Taxi zone enrichment.
+- Source-period replacement.
+
+Replace the affected quarantine records as part of the correction procedure.
+
+### Step 6: Reprocess Gold
+
+Execute the Gold transformation notebook using the same source-period parameters.
+
+The source-period-scoped Delta MERGE operation:
+
+- Updates matching records.
+- Inserts new records.
+- Removes obsolete records belonging to the corrected source period.
+
+The complete corrected monthly dataset must be supplied to the MERGE operation.
+
+### Step 7: Recalculate Business Metrics
+
+Execute the business metrics and data quality notebooks.
+
+Recalculate analytical metrics and validate the corrected data.
+
+### Step 8: Validate and Resume
+
+Confirm that:
+
+- Corrected Bronze counts match the approved source file.
+- Accepted, rejected and duplicate records reconcile.
+- Silver and Gold counts reconcile.
+- Financial totals reconcile.
+- No duplicate Gold fingerprints exist.
+- Unaffected source periods remain unchanged.
+- Data quality checks satisfy acceptance criteria.
+
+Refresh Power BI and resume normal pipeline operations only after successful validation.
+
+## 6. Rollback Strategy
+
+If corrected-file processing fails:
+
+- Keep scheduled processing paused.
+- Identify which tables were successfully modified.
+- Retrieve the previous approved S3 object version.
+- Restore or reprocess the affected source period using the previous approved dataset.
+- Reconcile Bronze, Silver, Gold and quarantine records.
+- Recalculate business metrics.
+- Resume operations after validation.
+
+Delta table history may support recovery, subject to retention settings and available historical files.
+
+Avoid restoring an entire table when unrelated source periods have been modified.
+
+## 7. Implementation Limitations
+
+Correction detection is implemented in the Python ingestion application.
+
+Silver source-period replacement and Gold source-period-scoped MERGE operations are implemented.
+
+However, the complete corrected-file approval, isolated Bronze replacement and rollback procedure has not been automated or tested end to end.
+
+This document defines the controlled operational strategy rather than claiming a fully automated correction pipeline.
+
+Delta transactions provide table-level atomicity, not a single transaction spanning all Medallion layers.
