@@ -64,7 +64,8 @@ def persist_manifest(manifest):
 
         return manifest_uri, True
 
-    except Exception as error:
+    # Preserve the local fallback for any S3 persistence failure.
+    except Exception as error:  # noqa: BLE001
 
         logger.error(
             "S3 manifest persistence could not be confirmed",
@@ -98,7 +99,8 @@ def persist_manifest(manifest):
 
             return str(local_path), False
 
-        except Exception as local_error:
+        # Handle failure of the final persistence fallback.
+        except Exception as local_error:  # noqa: BLE001
 
             logger.error(
                 "Both manifest persistence methods failed",
@@ -147,7 +149,8 @@ def main():
 
         configure_logging()
 
-    except Exception as error:
+    # Stop execution safely if logging initialization fails.
+    except Exception as error:  # noqa: BLE001
 
         print(
             f"Logging initialization failed: "
@@ -416,7 +419,9 @@ def main():
         # 6. HANDLE OTHER FAILURES
         # ==================================
 
-        except Exception as error:
+        # Capture unexpected ingestion failures so that
+        # failure manifests can still be generated.
+        except Exception as error:  # noqa: BLE001
 
             status = "FAILED"
 
@@ -543,7 +548,9 @@ def main():
     # 9. HANDLE FINALIZATION FAILURES
     # ======================================
 
-    except Exception as error:
+    # Handle unexpected finalization failures and
+    # return a nonzero application exit code.
+    except Exception as error:  # noqa: BLE001
 
         logger.error(
             "Application finalization failed",

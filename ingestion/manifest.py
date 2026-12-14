@@ -12,7 +12,7 @@ import logging
 import uuid
 
 # Handles UTC timestamps and duration calculations.
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 # Import centralized configuration variables.
 from ingestion.config import (
@@ -56,7 +56,7 @@ def get_utc_timestamp():
 
     # Retrieve the current time in UTC.
     # isoformat() converts it into a standardized string.
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 # ==========================================

@@ -7,7 +7,7 @@ import logging
 from contextvars import ContextVar
 
 # Used to generate UTC timestamps.
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 # Automatically rotates log files when they reach
 # a configured size limit.
@@ -66,7 +66,7 @@ class JSONFormatter(logging.Formatter):
             # as seconds since the Unix epoch.
             "timestamp": datetime.fromtimestamp(
                 record.created,
-                tz=timezone.utc
+                tz=UTC
             ).isoformat(),
 
             # Severity name, e.g. INFO or ERROR.

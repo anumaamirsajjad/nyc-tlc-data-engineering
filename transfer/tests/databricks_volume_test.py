@@ -52,8 +52,11 @@ try:
 
     print("\nVOLUME ACCESS TEST PASSED!")
 
-except Exception as e:
+# 7. Handle unexpected connectivity and access failures.
+# Broad exception handling is intentional at this diagnostic boundary.
+except Exception as e:  # noqa: BLE001
     print("\nVolume access test failed.")
     print("Error type:", type(e).__name__)
-    print("Error details:", str(e))
+
+    # Return a nonzero exit code to indicate failure.
     sys.exit(1)

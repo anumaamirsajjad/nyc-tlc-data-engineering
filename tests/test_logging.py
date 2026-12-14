@@ -159,31 +159,27 @@ try:
 
     # Use a temporary directory so that our actual
     # downloaded Parquet file is not overwritten.
-    with TemporaryDirectory() as temp_dir:
+    with TemporaryDirectory() as temp_dir, patch(
+        "ingestion.source.DOWNLOAD_DIR",
+        Path(temp_dir)
+    ), patch(
+        "ingestion.source.requests.get",
+        return_value=mock_response
+    ):
 
-        with patch(
-            "ingestion.source.DOWNLOAD_DIR",
-            Path(temp_dir)
-        ):
+        test_file = download_file(
+            dataset,
+            year,
+            month
+        )
 
-            with patch(
-                "ingestion.source.requests.get",
-                return_value=mock_response
-            ):
+        # Verify that the simulated file exists.
+        assert test_file.is_file()
 
-                test_file = download_file(
-                    dataset,
-                    year,
-                    month
-                )
-
-                # Verify that the simulated file exists.
-                assert test_file.is_file()
-
-                # Verify its contents.
-                assert test_file.read_bytes() == (
-                    b"simulated source data"
-                )
+        # Verify its contents.
+        assert test_file.read_bytes() == (
+            b"simulated source data"
+        )
 
 
     # ======================================

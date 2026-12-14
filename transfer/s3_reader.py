@@ -1,5 +1,5 @@
 # Retrieves source files from S3.
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 
 # Reuse existing Phase 3 functionality
 from ingestion.s3_client import (

@@ -286,12 +286,13 @@ def main():
 
         return 0
 
-    except Exception as error:
+    # Catch unexpected failures at the application boundary.
+    # Report the failed stage and return a nonzero exit code.
+    except Exception as error:  # noqa: BLE001
 
         print("\nTRANSFER FAILED")
         print("Failed stage:", stage)
         print("Error type:", type(error).__name__)
-        print("Error:", str(error))
 
         return 1
 
@@ -312,7 +313,7 @@ def main():
 
                 print(
                     "WARNING: Temporary file cleanup failed:",
-                    str(error)
+                    type(error).__name__
                 )
 
 

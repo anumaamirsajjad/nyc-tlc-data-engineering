@@ -1,6 +1,6 @@
 import logging
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 
 import requests
@@ -98,13 +98,13 @@ def get_retry_after(error):
             if retry_time.tzinfo is None:
 
                 retry_time = retry_time.replace(
-                    tzinfo=timezone.utc
+                    tzinfo=UTC
                 )
 
             # Calculate remaining waiting time.
             delay = (
                 retry_time -
-                datetime.now(timezone.utc)
+                datetime.now(UTC)
             ).total_seconds()
 
             return max(0, delay)

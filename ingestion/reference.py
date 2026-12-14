@@ -252,7 +252,9 @@ def main():
 
             status = "SUCCESS"
 
-    except Exception as error:
+    # Capture unexpected ingestion failures so that
+    # a failure manifest can still be generated.
+    except Exception as error:  # noqa: BLE001
 
         error_message = type(error).__name__
 
@@ -316,7 +318,9 @@ def main():
             IfNoneMatch="*"
         )
 
-    except Exception as error:
+    # Capture manifest persistence failures and return
+    # a nonzero exit code when auditing cannot be confirmed.
+    except Exception as error:  # noqa: BLE001
 
         logger.error(
             "Reference manifest could not be saved",
